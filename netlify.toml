@@ -1,10 +1,21 @@
-# Netlify configuration for the Morgan Family Recipe Box
+# Netlify configuration for Mercado's Kitchen (recipe box)
 
 [build]
   publish = "."
   functions = "netlify/functions"
-  # Force dependency installation so @netlify/blobs is available to the functions.
+  # Install @netlify/blobs so the functions can bundle it.
   command = "npm install"
 
 [functions]
   node_bundler = "esbuild"
+
+# Always fetch a fresh service worker so app updates reach installed phones.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

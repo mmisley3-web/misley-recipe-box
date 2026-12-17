@@ -1,4 +1,4 @@
-const { openStore } = require("./_store");
+const { openStore } = require("../lib/store");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -17,7 +17,7 @@ exports.handler = async (event) => {
   }
 
   try {
-    const store = openStore();
+    const store = openStore(event);
     const existing = (await store.get("all", { type: "json" })) || [];
     const list = Array.isArray(existing) ? existing : [];
     const idx = list.findIndex((r) => r.id === id);

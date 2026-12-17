@@ -2,7 +2,7 @@
 // If only { url } is sent, it fetches the page and extracts title/image/description.
 // If the page can't be read, it responds { needsTitle:true } so the UI can ask for a name.
 // If { url, title } is sent, it saves directly (manual fallback).
-const { openStore } = require("./_store");
+const { openStore } = require("../lib/store");
 
 function decodeEntities(s) {
   if (!s) return s;
@@ -58,7 +58,7 @@ async function fetchMeta(url) {
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; MorganRecipeBox/1.0; +https://netlify.com)",
+        "User-Agent": "Mozilla/5.0 (compatible; MercadosKitchenRecipeBox/1.0; +https://netlify.com)",
         "Accept": "text/html,application/xhtml+xml",
       },
     });
@@ -130,7 +130,7 @@ exports.handler = async (event) => {
   };
 
   try {
-    const store = openStore();
+    const store = openStore(event);
     const existing = (await store.get("all", { type: "json" })) || [];
     const list = Array.isArray(existing) ? existing : [];
     // avoid exact-duplicate URLs

@@ -1,7 +1,7 @@
 {
-  "name": "morgan-family-recipe-box",
+  "name": "mercados-kitchen-recipe-box",
   "version": "1.0.0",
-  "description": "A dynamic, shared recipe collection for the Morgan family. Paste a link, save a recipe.",
+  "description": "Mercado's Kitchen: a shared recipe box. Paste a link, save a recipe.",
   "private": true,
   "dependencies": {
     "@netlify/blobs": "^8.2.0"
